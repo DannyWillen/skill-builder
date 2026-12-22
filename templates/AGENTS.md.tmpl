@@ -1,0 +1,22 @@
+# AGENTS.md — {{DISPLAY_NAME}}
+
+Projectregels en ontwerpafspraken voor het beheren en doorontwikkelen van de skills, plugin en export-pipeline in deze repository.
+
+*(Dit bestand geldt uitsluitend voor dit ontwikkelproject en wordt niet meegeleverd in de globale plugin.)*
+
+## 1. Architectuurprincipes
+- **Modus:** {{MODE_LABEL}}.
+- **Dunne Skills:** Kopieer geen grote referentiedocumenten in `SKILL.md`. Gebruik `references/` (standalone) of `{{KB_PATH}}/...` (KB-backed via *progressive disclosure*).
+- **Geen hardcoded machinepaden:** Gebruik onder `plugin/` altijd `{{KB_PATH}}` met forward slashes (`/`) voor externe kennisbankverwijzingen.
+- **Zuiver *skill-driven*:** Voeg geen altijd-aan `plugin/rules/AGENTS.md` toe, tenzij bewust en expliciet gewenst.
+
+## 2. Configuratie & Encoding
+- Centrale configuratie staat in [config.json](config.json) (lokale overrides in `config.local.json`, buiten Git via `.gitignore`).
+- Voorrangsvolgorde `scripts/Resolve-Config.ps1`: `-KnowledgeBasePath` > `{{ENV_VAR_NAME}}` > `config.local.json` > `config.json`.
+- Alle PowerShell-scripts lezen en schrijven expliciet **UTF-8 (zonder BOM)**.
+
+## 3. Werkwijze na wijzigingen
+- Na wijziging aan `plugin/plugin.json` of een `SKILL.md`:
+  1. `.\scripts\install-agy-plugin.ps1` (of met `-Target gemini-cli` / `-Target claude-code` voor veilige *skills-only* installatie).
+  2. `.\scripts\build-chat-bundles.ps1` (werkt `dist/gemini-skills/*.zip`, `dist/knowledge-pack/`, `dist/gemini-gem/` en `dist/claude-project/` bij).
+- `dist/` is gegenereerde output en blijft in `.gitignore`.

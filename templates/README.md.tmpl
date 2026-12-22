@@ -1,0 +1,52 @@
+# {{DISPLAY_NAME}} — Skills & Distributie
+
+{{DESCRIPTION}}
+
+## Architectuur
+
+- **Plugin-naam:** `{{PLUGIN_NAME}}`
+- **Modus:** {{MODE_LABEL}}
+- **Kennisbank:** `{{KB_DISPLAY}}`
+- **Omgevingsvariabele override:** `{{ENV_VAR_NAME}}`
+
+## Kennisbankpad configureren (indien KB-backed)
+
+In de bronbestanden onder `plugin/` staat nergens een vast machinepad, maar altijd de placeholder `{{KB_PATH}}`. De scripts lossen het pad op in deze voorrangsvolgorde:
+
+1. **CLI-parameter:** `-KnowledgeBasePath <pad>`
+2. **Omgevingsvariabele:** `{{ENV_VAR_NAME}}`
+3. **Lokale override:** `config.local.json` *(in `.gitignore`)*
+4. **Standaardconfiguratie:** [config.json](config.json)
+
+## Gebruik per platform
+
+### 1. Antigravity
+```powershell
+.\scripts\install-agy-plugin.ps1
+```
+
+### 2. Gemini Skills (`.zip` voor Gemini App / Workspace / Enterprise)
+```powershell
+.\scripts\build-chat-bundles.ps1
+```
+Open de Gemini-app → **Customize → Skills → Import / Upload** en upload de `.zip`-pakketten uit `dist/gemini-skills/` (bevat `SKILL.md` incl. YAML-frontmatter + gebundelde `references/` met relatieve POSIX-paden).
+
+### 3. Gemini CLI (lokaal)
+```powershell
+.\scripts\install-agy-plugin.ps1 -Target gemini-cli
+```
+Installeert veilig in `~/.gemini/skills/<skill-name>/` zonder andere skills te verwijderen (optioneel `-TargetDir <map>`).
+
+### 4. Gemini Gems *(legacy / compatibel)* & Claude Projects
+```powershell
+.\scripts\build-chat-bundles.ps1
+```
+Upload de bestanden uit `dist/knowledge-pack/` en plak `dist/gemini-gem/gem-instructies-alles-in-een.md` (of een bestand uit `dist/gemini-gem/per-skill/`) of `dist/claude-project/claude-project-instructions.md`.
+
+### 5. Claude Code
+```powershell
+.\scripts\install-agy-plugin.ps1 -Target claude-code
+```
+Installeert veilig in `~/.claude/skills/<skill-name>/` zonder andere skills te verwijderen (optioneel `-TargetDir <map>`).
+
+Zie [ROADMAP.md](ROADMAP.md) voor geplande uitbreidingen.

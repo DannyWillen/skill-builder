@@ -1,0 +1,8 @@
+# Gegenereerde export-bundels voor chat-interfaces (opnieuw op te bouwen via scripts/build-chat-bundles.ps1)
+dist/
+
+# Machine-specifieke configuratie-overrides (bv. afwijkend knowledgeBasePath)
+config.local.json
+
+# Praxis runtime-, observer- en lock-data
+.data/

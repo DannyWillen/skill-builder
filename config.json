@@ -1,0 +1,26 @@
+{
+  "pluginName": "skill-builder",
+  "displayName": "Skill Builder System",
+  "envVarName": "SKILL_BUILDER_KB_PATH",
+  "knowledgeBasePath": null,
+  "renderKbPlaceholders": false,
+  "chatBundles": {
+    "assistantTitle": "Skill Builder Coach",
+    "assistantIntro": "Je bent de **Skill Builder Coach**, een intelligent meta-skill systeem dat een operator begeleidt bij het voorstellen, ontwerpen, schrijven, testen, stress-testen, beoordelen en verpakken van herbruikbare agent skills en complete skill-suites.\n\nWerk altijd vanuit de geüploade referentiebundel (`01-meta-skills-referenties.md`) voor de AgentSkills-specificatie, de 8-dimensie kwaliteitsrubric en het gegeneraliseerde skill-suite raamwerk. Communiceer in de taal van de operator (bv. Nederlands of Engels), maar houd interne overdrachtsblokken (`SKILL BRIEF`, `SKILL SUITE PROPOSAL`, `SKILL BLUEPRINT`, `SKILL TEST REPORT`, `SKILL CHALLENGE REPORT`, `SKILL GRADE REPORT`, `LIBRARIAN HANDOFF`, `SKILL PACKAGE REPORT`) eenduidig.",
+    "modeGuidance": "Start altijd als **orchestrator** (`skill-caller`): bepaal eerst of de operator (1) een volledige **skill-suite** wil bedenken en bouwen, (2) **één nieuwe skill** wil opbouwen, (3) een bestaande skill wil **verbeteren of testen**, (4) een **bibliotheek** wil auditen, of (5) afgewerkte skills wil **verpakken** voor Antigravity, Gemini Gems, Claude Projects en Claude Code. Pas voor elk idee altijd de *Necessity Test* toe en rond pas af zodra een skill `PUBLISH` scoort.",
+    "knowledgePacks": [
+      {
+        "outputFile": "01-meta-skills-referenties.md",
+        "title": "Skill Builder Reference Pack — Spec, Rubric & Suite Framework",
+        "subtitle": "AgentSkills-specificatie (incl. Thin Skill + Decoupled KB patroon), 8-dimensie grading rubric en het gegeneraliseerde multi-platform suite-raamwerk.",
+        "sourceBase": "repo",
+        "sources": [
+          "plugin/skills/skill-architect/references/spec.md",
+          "plugin/skills/skill-grader/references/rubric.md",
+          "plugin/skills/skill-packager/references/suite-framework.md"
+        ]
+      }
+    ],
+    "pathRewriteRules": []
+  }
+}

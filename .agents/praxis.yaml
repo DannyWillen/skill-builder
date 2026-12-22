@@ -1,0 +1,120 @@
+project_name: "SkillBuilder"
+item_prefix: "SB"
+tag_prefix: "sb"
+main_branch: main
+backlog_path: specs/work-items/BACKLOG.md
+archive_path: specs/work-items/ARCHIVE.md
+items_dir: specs/work-items/items
+exploration_dir: specs/work-items/exploration
+dispatcher_command: "uv run --project .governance/tooling praxis-dispatch"
+default_model: pro
+
+models:
+  default: pro
+  phases:
+    spec: pro
+    build: pro
+  profiles:
+    licht: flash
+    standaard: pro
+    volledig: pro
+  roles:
+    coordinator: pro
+    product-owner: pro
+    innovation-catalyst: pro
+    ui-specialist: pro
+    data-architect: pro
+    context-guardian: pro
+    platform-architect: pro
+    builder: pro
+    ux-validator: flash
+    regression-tester: flash
+    technical-writer: flash
+    verifier: flash
+    monitor: flash
+    git-steward: flash
+    release-operator: flash
+    product-observer: flash
+    process-observer: flash
+    praxis-harvester: flash
+  default_host: antigravity
+  prefer_family: auto
+  aliases:
+    pro: [gemini-4-neon-medium, gemini-4-neon-high, gemini-4-neon-low]
+    flash: [gemini-4-neon-low, gemini-3-flash, gemini-4-neon-medium]
+    flash_lite: [gemini-4-neon-low, gemini-3-flash]
+
+workflow:
+  optional_roles:
+    monitor: auto
+    git_steward: off
+  observers:
+    mode: auto
+    praxis_harvest: on
+    logs_dir: .data/observers
+    max_items_per_layer: unlimited
+  hooks:
+    lock_guard: on
+    cleanliness_guard: on
+    worker_post_guard: on
+    worktree_guard: on
+
+runtime:
+  enabled: false
+  start_command: ""
+  start_mode: detach
+  bind_host: auto
+  pids_file: .data/logs/pids.json
+  endpoints: []
+  code_paths: []
+
+design_system:
+  rules_path: .agents/rules/project-design-system.md
+  parity_check: off
+
+deployment:
+  enabled: false
+  target_profile: local
+  release_mode: per-release
+  strategy: direct-cli
+  infra_paths: []
+  environments: {}
+
+verification_gates:
+  - name: plugin-install-check
+    command: pwsh -NoProfile -File scripts/install-agy-plugin.ps1
+    paths: ["plugin/", "scripts/", "config.json"]
+    tags: ["plugin", "install"]
+    kind: build
+    sequential: true
+  - name: bundle-build-check
+    command: pwsh -NoProfile -File scripts/build-chat-bundles.ps1
+    paths: ["plugin/", "scripts/", "config.json"]
+    tags: ["bundles", "gemini-skills"]
+    kind: build
+    sequential: true
+  - name: suite-regression-smoke
+    command: pwsh -NoProfile -File scripts/Test-SkillBuilder.ps1
+    paths: ["plugin/", "scripts/", "templates/", "config.json", "tests/"]
+    tags: ["global"]
+    kind: regression
+    sequential: true
+
+verification:
+  mode: impacted
+  gate_execution: sequential
+  full_trigger_paths: []
+  browser_paths: []
+  upstream_smoke: off
+  upstream_smoke_paths: []
+  os_root_ca_check: auto
+  node_tls_preflight: off
+  doc_only_paths:
+    - specs/
+    - docs/
+    - README.md
+    - ROADMAP.md
+    - CHANGELOG.md
+  regression_dir: tests/regression
+  regression_readme: tests/regression/README.md
+  regression_tag_paths: {}

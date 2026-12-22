@@ -1,0 +1,12 @@
+{
+  "name": "skill-builder",
+  "displayName": "Skill Builder System",
+  "version": "1.1.0",
+  "description": "Intelligent meta-skill systeem om herbruikbare agent skills en complete skill-suites voor te stellen, via begeleide interactie op te bouwen, te testen, te stress-testen, te beoordelen en te verpakken voor Antigravity, Gemini Skills (.zip), Gemini CLI, Gemini Gems, Claude Projects en Claude Code.",
+  "suggestedPrompts": [
+    "Stel een complete set van skills (MVP + roadmap) voor op basis van mijn domein en kennisbank",
+    "Help mij stap voor stap een nieuwe agent skill opbouwen vanaf mijn idee",
+    "Controleer mijn bestaande skill-bibliotheek op overlap en ontbrekende skills",
+    "Verpak mijn afgewerkte skills als Antigravity-plugin, Gemini Skills (.zip), Gemini CLI en Claude bundles"
+  ]
+}

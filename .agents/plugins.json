@@ -1,7 +1,7 @@
 {
   "entries": [
     {
-      "path": ".governance/adapters/antigravity/plugins",
+      "path": "~/.praxis/adapters/antigravity/plugins",
       "include_only": [
         "praxis-core",
         "praxis-qa-gates"

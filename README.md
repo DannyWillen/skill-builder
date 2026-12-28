@@ -139,20 +139,23 @@ Geplande uitbreidingen staan in [ROADMAP.md](ROADMAP.md).
 
 ---
 
-## Governance (`Praxis v1.6.0`)
+## Governance (`Praxis Hub`)
 
-Deze repository is aangesloten op [Praxis](https://github.com/DannyWillen/praxis) via een gepinde Git-submodule (`.governance/` op `v1.6.0`) als pure meta-skill & PowerShell CLI-bibliotheek (zonder web-UI of server-deployment).
+Deze repository is aangesloten op de centrale [Praxis](https://github.com/DannyWillen/praxis) Hub (`~/.praxis`, ADR-0006) als pure meta-skill & PowerShell CLI-bibliotheek (zonder web-UI of server-deployment).
 
 - **Actieve Praxis-modules ([.agents/plugins.json](.agents/plugins.json)):** `praxis-core` en `praxis-qa-gates`.
-- **Dispatcher-configuratie:** [.agents/praxis.yaml](.agents/praxis.yaml) (item-prefix `SB`, tag-prefix `sb`).
+- **Dispatcher-configuratie:** [.agents/praxis.yaml](.agents/praxis.yaml) (item-prefix `SB`, tag-prefix `sb`, globale CLI `praxis-dispatch`).
 - **Backlog & regressieregister:** [specs/work-items/BACKLOG.md](specs/work-items/BACKLOG.md) en [tests/regression/README.md](tests/regression/README.md).
 
 ```powershell
 # Governance-status & lock inspecteren
-uv run --project .governance/tooling praxis-dispatch --repo-root . status
+praxis-dispatch --repo-root . status
+
+# Governance-setup strikt valideren
+praxis-dispatch doctor --repo-root . --strict
 
 # Impact-gebaseerde verificatiepoorten bepalen
-uv run --project .governance/tooling praxis-dispatch --repo-root . select-verification
+praxis-dispatch --repo-root . select-verification
 
 # Volledige regressie- & smoke-testsuite (REG-001..REG-004) draaien
 pwsh -NoProfile -File scripts/Test-SkillBuilder.ps1

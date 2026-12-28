@@ -6,7 +6,7 @@ backlog_path: specs/work-items/BACKLOG.md
 archive_path: specs/work-items/ARCHIVE.md
 items_dir: specs/work-items/items
 exploration_dir: specs/work-items/exploration
-dispatcher_command: "uv run --project .governance/tooling praxis-dispatch"
+dispatcher_command: "praxis-dispatch"
 default_model: pro
 
 models:

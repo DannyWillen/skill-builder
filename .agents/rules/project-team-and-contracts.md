@@ -29,5 +29,5 @@ Dit profiel vult de geactiveerde `praxis` governance-plugins (`praxis-core`, `pr
 
 - **Hoofdbranch:** `main`
 - **Nooit committen:** `dist/`, `config.local.json`, `.data/`, `.env*` en runtime-logs.
-- **Praxis-submodule:** `.governance/` is gepind op SemVer-tag (`v1.6.0`). Upgrade uitsluitend gecontroleerd via `git -C .governance fetch --tags && git -C .governance checkout vX.Y.Z`.
+- **Centrale Praxis Hub:** Governance-plugins en `praxis-dispatch` draaien centraal vanuit `~/.praxis` (ADR-0006); valideer lokaal via `praxis-dispatch doctor --repo-root . --strict`.
 - **Windows Swarm-worktrees:** Maak vanuit tijdelijke `share`/`branch`-worktrees op Windows nooit directory junctions (`mklink /J`) naar gedeelde mappen; gebruik `workspace: "inherit"` waar gepast.
